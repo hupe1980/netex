@@ -1,0 +1,19 @@
+[package]
+name = "netex"
+version = "0.0.1"
+edition = "2024"
+rust-version = "1.85"
+description = "NeTEx (CEN/TS 16614) for Rust: public transport timetables, stops and lines, read, written and checked"
+documentation = "https://docs.rs/netex"
+repository = "https://github.com/hupe1980/netex"
+readme = "README.md"
+license = "MIT OR Apache-2.0"
+keywords = ["netex", "public-transport", "timetable", "transit", "xml"]
+categories = ["encoding", "parser-implementations"]
+include = ["/src", "/README.md", "/CHANGELOG.md", "/LICENSE-MIT", "/LICENSE-APACHE"]
+
+[dependencies]
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
