@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PublicationDelivery xmlns="http://www.netex.org.uk/netex" version="1.15">
+  <PublicationTimestamp>2026-12-01T12:00:00Z</PublicationTimestamp>
+  <ParticipantRef>EXAMPLE</ParticipantRef>
+  <dataObjects>
+    <ServiceFrame id="ex:ServiceFrame:1" version="1">
+      <lines>
+        <Line id="ex:Line:1" version="1">
+          <Name>Harbour to Market</Name>
+          <!-- ref-missing -->
+          <OperatorRef ref="ex:Operator:1" version="1"/>
+        </Line>
+        <!-- id-duplicate -->
+        <Line id="ex:Line:1" version="1">
+          <Name>Market to Harbour</Name>
+        </Line>
+      </lines>
+      <scheduledStopPoints>
+        <ScheduledStopPoint id="ex:ScheduledStopPoint:harbour" version="1">
+          <!-- location-invalid -->
+          <Location><Longitude>0</Longitude><Latitude>0</Latitude></Location>
+        </ScheduledStopPoint>
+        <ScheduledStopPoint id="ex:ScheduledStopPoint:market" version="1"/>
+        <ScheduledStopPoint id="ex:ScheduledStopPoint:church" version="1">
+          <Location><Longitude>9.99</Longitude><Latitude>53.55</Latitude></Location>
+        </ScheduledStopPoint>
+        <ScheduledStopPoint id="ex:ScheduledStopPoint:school" version="1">
+          <Location><Longitude>9.98</Longitude><Latitude>35.55</Latitude></Location>
+        </ScheduledStopPoint>
+      </scheduledStopPoints>
+      <stopAssignments>
+        <PassengerStopAssignment id="ex:PassengerStopAssignment:1" version="1" order="1">
+          <!-- ref-version -->
+          <ScheduledStopPointRef ref="ex:ScheduledStopPoint:harbour" version="2"/>
+          <!-- ref-outside -->
+          <StopPlaceRef ref="ex:StopPlace:harbour" version="1"/>
+          <!-- ref-external -->
+          <QuayRef ref="ex:Quay:harbour:2" versionRef="1"/>
+        </PassengerStopAssignment>
+      </stopAssignments>
+      <journeyPatterns>
+        <ServiceJourneyPattern id="ex:ServiceJourneyPattern:1" version="1">
+          <pointsInSequence>
+            <StopPointInJourneyPattern id="ex:StopPointInJourneyPattern:1:1" version="1" order="1">
+              <ScheduledStopPointRef ref="ex:ScheduledStopPoint:harbour" version="1"/>
+            </StopPointInJourneyPattern>
+            <StopPointInJourneyPattern id="ex:StopPointInJourneyPattern:1:2" version="1" order="2">
+              <ScheduledStopPointRef ref="ex:ScheduledStopPoint:market" version="1"/>
+            </StopPointInJourneyPattern>
+          </pointsInSequence>
+        </ServiceJourneyPattern>
+      </journeyPatterns>
+    </ServiceFrame>
+    <ServiceCalendarFrame id="ex:ServiceCalendarFrame:1" version="1">
+      <operatingPeriods>
+        <!-- days-length -->
+        <UicOperatingPeriod id="ex:UicOperatingPeriod:1" version="1">
+          <FromDate>2026-12-14T00:00:00</FromDate>
+          <ToDate>2026-12-20T00:00:00</ToDate>
+          <ValidDayBits>111110</ValidDayBits>
+        </UicOperatingPeriod>
+        <!-- days-none -->
+        <UicOperatingPeriod id="ex:UicOperatingPeriod:2" version="1">
+          <FromDate>2026-12-14T00:00:00</FromDate>
+          <ToDate>2026-12-20T00:00:00</ToDate>
+          <ValidDayBits>0000000</ValidDayBits>
+        </UicOperatingPeriod>
+        <!-- dates-reversed -->
+        <OperatingPeriod id="ex:OperatingPeriod:3" version="1">
+          <FromDate>2026-12-20T00:00:00</FromDate>
+          <ToDate>2026-12-14T00:00:00</ToDate>
+        </OperatingPeriod>
+      </operatingPeriods>
+    </ServiceCalendarFrame>
+    <TimetableFrame id="ex:TimetableFrame:1" version="1">
+      <vehicleJourneys>
+        <ServiceJourney id="ex:ServiceJourney:1" version="1">
+          <passingTimes>
+            <TimetabledPassingTime id="ex:TimetabledPassingTime:1:1" version="1">
+              <StopPointInJourneyPatternRef ref="ex:StopPointInJourneyPattern:1:1" version="1"/>
+              <DepartureTime>23:55:00</DepartureTime>
+            </TimetabledPassingTime>
+            <!-- time-backwards -->
+            <TimetabledPassingTime id="ex:TimetabledPassingTime:1:2" version="1">
+              <StopPointInJourneyPatternRef ref="ex:StopPointInJourneyPattern:1:2" version="1"/>
+              <ArrivalTime>00:05:00</ArrivalTime>
+            </TimetabledPassingTime>
+          </passingTimes>
+        </ServiceJourney>
+        <ServiceJourney id="ex:ServiceJourney:2" version="1">
+          <passingTimes>
+            <TimetabledPassingTime id="ex:TimetabledPassingTime:2:1" version="1">
+              <StopPointInJourneyPatternRef ref="ex:StopPointInJourneyPattern:1:1" version="1"/>
+              <DepartureTime>13:28:00</DepartureTime>
+            </TimetabledPassingTime>
+            <!-- time-zone -->
+            <TimetabledPassingTime id="ex:TimetabledPassingTime:2:2" version="1">
+              <StopPointInJourneyPatternRef ref="ex:StopPointInJourneyPattern:1:2" version="1"/>
+              <ArrivalTime>13:15:00</ArrivalTime>
+            </TimetabledPassingTime>
+          </passingTimes>
+        </ServiceJourney>
+        <ServiceJourney id="ex:ServiceJourney:3" version="1">
+          <calls>
+            <Call id="ex:Call:3:1" version="1" order="1">
+              <ScheduledStopPointRef ref="ex:ScheduledStopPoint:church" version="1"/>
+              <Departure><Time>08:00:00</Time></Departure>
+            </Call>
+            <!-- too-fast -->
+            <Call id="ex:Call:3:2" version="1" order="2">
+              <ScheduledStopPointRef ref="ex:ScheduledStopPoint:school" version="1"/>
+              <Arrival><Time>08:04:00</Time></Arrival>
+            </Call>
+          </calls>
+        </ServiceJourney>
+        <ServiceJourney id="ex:ServiceJourney:4" version="1">
+          <calls>
+            <Call id="ex:Call:4:1" version="1" order="1">
+              <ScheduledStopPointRef ref="ex:ScheduledStopPoint:church" version="1"/>
+              <Departure>
+                <!-- value-invalid -->
+                <Time>25:10:00</Time>
+              </Departure>
+            </Call>
+          </calls>
+        </ServiceJourney>
+      </vehicleJourneys>
+    </TimetableFrame>
+  </dataObjects>
+</PublicationDelivery>

@@ -1,0 +1,89 @@
+name: site
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "site/**"
+      - "schema/**"
+      - ".github/workflows/site.yml"
+  pull_request:
+    paths:
+      - "site/**"
+      - "schema/**"
+      - ".github/workflows/site.yml"
+  workflow_dispatch:
+
+# Allow one concurrent deployment; a newer commit supersedes an in-flight one.
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  ZOLA_VERSION: "0.23.4"
+  ZOLA_SHA256: 54d1a347781b2f32330914fcc02def81c7e3ddb6111b36d1cc89c06557aed1de
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    name: build
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # Supplies the real Pages base URL, which every canonical link, Open Graph
+      # tag, and sitemap entry is built from.
+      - id: pages
+        if: github.event_name != 'pull_request'
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+
+      - name: Install Zola
+        run: |
+          archive="$RUNNER_TEMP/zola.tar.gz"
+          curl -sSfL -o "$archive" "https://github.com/getzola/zola/releases/download/v${ZOLA_VERSION}/zola-v${ZOLA_VERSION}-x86_64-unknown-linux-gnu.tar.gz"
+          echo "$ZOLA_SHA256  $archive" | sha256sum --check
+          tar -xzf "$archive" -C /usr/local/bin zola
+
+      # `zola check` validates every internal `@/` link *and its anchor*, so a
+      # renamed guide or a retitled heading fails here rather than shipping a
+      # dead link. External links are skipped: a third-party outage is not a
+      # reason to fail our build.
+      - name: Check links
+        working-directory: site
+        run: zola check --skip-external-links
+
+      - name: Build
+        working-directory: site
+        # On a pull request there is no Pages environment, so fall back to the
+        # value in zola.toml just to prove the site compiles.
+        run: |
+          if [ -n "${{ steps.pages.outputs.base_url }}" ]; then
+            zola build --base-url "${{ steps.pages.outputs.base_url }}"
+          else
+            zola build
+          fi
+
+      - name: Upload artifact
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: site/public
+
+  deploy:
+    if: github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    name: deploy
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

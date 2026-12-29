@@ -1,0 +1,136 @@
+{% extends "base.html" %}
+
+{% block structured_data -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [{
+  "@type": ["SoftwareApplication", "SoftwareSourceCode"],
+  "@id": {{ (section.permalink ~ "#software") | json_encode | safe }},
+  "name": "netex",
+  "description": {{ config.description | json_encode | safe }},
+  "url": {{ section.permalink | json_encode | safe }},
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Linux, macOS, Windows",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+  "license": ["https://spdx.org/licenses/MIT.html", "https://spdx.org/licenses/Apache-2.0.html"],
+  "codeRepository": {{ config.extra.repository | json_encode | safe }},
+  "programmingLanguage": ["Rust", "Python"],
+  "sameAs": [{{ config.extra.pypi | json_encode | safe }}, {{ config.extra.crates_io | json_encode | safe }}],
+  "about": { "@type": "Thing", "name": "NeTEx", "alternateName": ["Network Timetable Exchange", "CEN/TS 16614"], "sameAs": "https://en.wikipedia.org/wiki/NeTEx" },
+  "author": { "@type": "Person", "name": {{ config.author | json_encode | safe }}, "url": "https://github.com/hupe1980" }
+  }, {
+  "@type": "FAQPage",
+  "mainEntity": [
+    {%- for item in section.extra.questions %}
+    { "@type": "Question", "name": {{ item.question | json_encode | safe }}, "acceptedAnswer": { "@type": "Answer", "text": {{ item.answer | split(pat=" [") | first | markdown | striptags | trim | json_encode | safe }} } }{% if not loop.last %},{% endif %}
+    {%- endfor %}
+  ]
+  }]
+}
+</script>
+{%- endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="wrap">
+    <div class="pitch">
+      <p class="kicker">NeTEx validator and parser</p>
+      <h1>Find errors in NeTEx timetables before passengers do.</h1>
+      <p class="lede">netex checks public transport data in the European NeTEx standard. It shows the file, the line
+        and the reason for every error, and reads the data into Python or Rust.</p>
+      <pre><code>uvx netex check delivery.zip</code></pre>
+      <p class="actions">
+        <a class="button" href="{{ get_url(path='@/docs/getting-started.md') | safe }}">Get started</a>
+        <a href="{{ get_url(path='@/docs/netex.md') | safe }}">New to NeTEx?</a>
+      </p>
+    </div>
+    <pre class="report" tabindex="0" aria-label="Example report"><code><i>$ netex check delivery.zip</i>
+<b class="e">error[ref-missing]</b><b>: A reference points to an object
+that is not in the delivery</b>
+  <u>line-1.xml:10:11</u>  in Line ex:Line:1
+    &lt;OperatorRef ref="ex:Operator:1" version="1"/&gt;
+    no object ex:Operator:1
+
+<b class="e">error[time-backwards]</b><b>: A journey goes back in time</b>
+  <u>line-1.xml:59:13</u>  in TimetabledPassingTime ex:…:1:2
+    &lt;TimetabledPassingTime id="ex:…:1:2" version="1"&gt;
+    arrival 00:05:00 after 23:55:00
+
+<b class="e">Not accepted: 2 errors</b>
+<i>2 documents, 4 kB, 19 objects, 9 references</i></code></pre>
+  </div>
+</section>
+
+<section class="wrap" aria-labelledby="speed">
+  <h2 id="speed">A whole country in seconds</h2>
+  <p class="intro">Published national timetables, checked straight from the zip archive on an Apple M4 Pro with 14 cores.
+    <a href="{{ get_url(path='@/docs/performance.md') | safe }}">How it was measured</a></p>
+  <dl class="speed">
+    {%- for run in section.extra.speed %}
+    <div>
+      <dt>{{ run.country }}</dt>
+      <dd><strong>{{ run.time }}</strong> {{ run.xml }} of XML in {{ run.documents }} documents, using {{ run.memory }} of memory</dd>
+    </div>
+    {%- endfor %}
+  </dl>
+</section>
+
+<section class="wrap" aria-labelledby="rules">
+  <h2 id="rules">What it checks</h2>
+  <p class="intro">14 rules go beyond the XML schema and test whether the data makes sense across all files. Every
+    rule explains why it matters, how to fix it and what it is based on.</p>
+  <div class="map">
+    {%- for line in section.extra.lines %}
+    <div class="line">
+      <h3>{{ line.name }}</h3>
+      <ul>
+        {%- for stop in line.stops %}
+        <li><a href="{{ get_url(path='@/docs/rules.md') | safe }}#{{ stop.rule }}"><code>{{ stop.rule }}</code></a>{{ stop.text }}</li>
+        {%- endfor %}
+      </ul>
+    </div>
+    {%- endfor %}
+  </div>
+</section>
+
+<section class="wrap" aria-labelledby="read">
+  <h2 id="read">Read timetables in Python and Rust</h2>
+  <p class="intro">Get lines, stops, journeys and operating days as typed objects, one at a time, from files that would never fit
+    into memory. Everything NeTEx can express stays accessible.
+    <a href="{{ get_url(path='@/docs/reading.md') | safe }}">How to read a delivery</a></p>
+  <div class="pair">
+    {{ section.extra.python | markdown | safe }}
+    {{ section.extra.rust | markdown | safe }}
+  </div>
+</section>
+
+<section class="wrap" aria-labelledby="trust">
+  <h2 id="trust">Built for data you did not write</h2>
+  <ul class="points">
+    <li><h3>Errors mean errors</h3><p>An error is something the standard rules out or nobody can use. Anything that may be correct,
+      such as a train crossing a time zone, is only a warning.</p></li>
+    <li><h3>Fits your pipeline</h3><p>One <a href="{{ get_url(path='@/docs/command-line.md') | safe }}#exit-status">exit status</a> for
+      the verdict, and a JSON report with a schema. The same delivery always gives the same report.</p></li>
+    <li><h3>Safe with untrusted files</h3><p>No network access, no <code>unsafe</code> code, and
+      <a href="{{ get_url(path='@/docs/limits.md') | safe }}">limits</a> on size, depth and count. Parsers are fuzzed.</p></li>
+  </ul>
+</section>
+
+<section class="wrap" aria-labelledby="questions">
+  <h2 id="questions">Questions</h2>
+  <div class="questions">
+    {%- for item in section.extra.questions %}
+    <div>
+      <h3>{{ item.question }}</h3>
+      {{ item.answer | markdown | safe }}
+    </div>
+    {%- endfor %}
+  </div>
+</section>
+
+<section class="wrap" aria-labelledby="docs">
+  <h2 id="docs">Documentation</h2>
+  {% include "partials/pages.html" %}
+</section>
+{% endblock %}

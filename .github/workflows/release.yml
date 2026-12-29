@@ -19,9 +19,12 @@ jobs:
   ci:
     uses: ./.github/workflows/ci.yml
 
+  wheels:
+    uses: ./.github/workflows/wheels.yml
+
   publish:
     name: Publish crate
-    needs: ci
+    needs: [ci, wheels]
     runs-on: ubuntu-latest
     environment: crates-io
     permissions:
@@ -56,7 +59,7 @@ jobs:
         if: steps.package.outputs.published == 'false'
         env:
           CARGO_REGISTRY_TOKEN: ${{ steps.auth.outputs.token }}
-        run: cargo publish --locked
+        run: cargo publish --locked -p netex
 
   # Needs the environment `pypi` and the trusted publisher on PyPI (this repository,
   # workflow release.yml, environment pypi).
@@ -70,8 +73,16 @@ jobs:
     steps:
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          name: python
+          pattern: python-*
+          merge-multiple: true
           path: dist
+      - name: Eight wheels and the source, all of the version of the tag
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          wheels=(dist/netex-"$version"-*.whl) all=(dist/*)
+          test "${#wheels[@]}" -eq 8
+          test -f "dist/netex-$version.tar.gz"
+          test "${#all[@]}" -eq 9
       - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
         with:
           packages-dir: dist

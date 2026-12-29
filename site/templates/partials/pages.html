@@ -1,0 +1,6 @@
+{%- set docs = get_section(path="docs/_index.md") -%}
+<ul class="pages">
+  {%- for p in docs.pages %}
+  <li><a href="{{ p.permalink | safe }}">{{ p.title }}</a><span>{{ p.description }}</span></li>
+  {%- endfor %}
+</ul>

@@ -1,0 +1,91 @@
+{%- set home = get_url(path="@/_index.md") -%}
+{%- if page -%}
+  {%- set name = page.extra.seo_title | default(value=page.title) ~ " | netex" -%}
+  {%- set about = page.description -%}
+  {%- set here = page.permalink -%}
+{%- elif section and section.permalink != home -%}
+  {%- set name = section.extra.seo_title | default(value=section.title) ~ " | netex" -%}
+  {%- set about = section.description -%}
+  {%- set here = section.permalink -%}
+{%- elif section -%}
+  {%- set name = section.title -%}
+  {%- set about = section.description -%}
+  {%- set here = home -%}
+{%- else -%}
+  {%- set name = "Page not found | netex" -%}
+  {%- set about = config.description -%}
+{%- endif -%}
+{%- set image = get_url(path="og.png") -%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ name }}</title>
+<meta name="description" content="{{ about }}">
+{%- if here %}
+<link rel="canonical" href="{{ here | safe }}">
+<meta property="og:url" content="{{ here | safe }}">
+{%- else %}
+<meta name="robots" content="noindex">
+{%- endif %}
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="netex">
+<meta property="og:title" content="{{ name }}">
+<meta property="og:description" content="{{ about }}">
+<meta property="og:image" content="{{ image | safe }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="netex: find errors in NeTEx timetables, down to the line">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="{{ get_url(path='favicon.svg') | safe }}" type="image/svg+xml">
+<link rel="alternate" type="text/plain" href="{{ get_url(path='llms.txt') | safe }}" title="Outline for language models">
+<link rel="stylesheet" href="{{ get_url(path='main.css', cachebust=true) | safe }}">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script src="{{ get_url(path='site.js', cachebust=true) | safe }}" defer></script>
+{% block structured_data %}{% endblock %}
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="{{ home | safe }}">
+      <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><path d="M3 16h26" stroke="currentColor" stroke-width="3"/><circle cx="7" cy="16" r="4" fill="var(--bg)" stroke="currentColor" stroke-width="3"/><circle cx="25" cy="16" r="4" fill="var(--bg)" stroke="currentColor" stroke-width="3"/><circle cx="16" cy="16" r="5" fill="var(--signal)" stroke="var(--bg)" stroke-width="2"/></svg>
+      netex
+    </a>
+    <nav aria-label="Main">
+      <a href="{{ get_url(path='@/docs/_index.md') | safe }}">Docs</a>
+      <a href="{{ get_url(path='@/docs/rules.md') | safe }}">Rules</a>
+      <a href="{{ config.extra.repository }}">GitHub</a>
+    </nav>
+    <div class="tools" data-search="{{ get_url(path='search.json') | safe }}">
+      <button type="button" class="search-open" hidden>Search <kbd>/</kbd></button>
+      <button type="button" class="theme" hidden aria-label="Switch between light and dark">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+{% block content %}{% endblock %}
+</main>
+
+<footer class="bottom">
+  <div class="wrap">
+    <p>An independent project, not affiliated with CEN or the NeTEx maintainers. Licensed under
+      <a href="{{ config.extra.repository }}/blob/main/LICENSE-MIT">MIT</a> or
+      <a href="{{ config.extra.repository }}/blob/main/LICENSE-APACHE">Apache-2.0</a>.</p>
+    <ul>
+      <li><a href="{{ config.extra.pypi }}">PyPI</a></li>
+      <li><a href="{{ config.extra.crates_io }}">crates.io</a></li>
+      <li><a href="{{ config.extra.docs_rs }}">docs.rs</a></li>
+      <li><a href="{{ config.extra.repository }}/blob/main/CHANGELOG.md">Changelog</a></li>
+      <li><a href="{{ config.extra.repository }}/security/policy">Security</a></li>
+    </ul>
+  </div>
+</footer>
+</body>
+</html>

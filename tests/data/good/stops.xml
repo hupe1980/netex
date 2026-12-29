@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PublicationDelivery xmlns="http://www.netex.org.uk/netex" version="1.15">
+  <PublicationTimestamp>2026-12-01T12:00:00Z</PublicationTimestamp>
+  <ParticipantRef>EXAMPLE</ParticipantRef>
+  <dataObjects>
+    <SiteFrame id="ex:SiteFrame:1" version="1">
+      <TypeOfFrameRef ref="epip:EU_PI_STOP" versionRef="1.0"/>
+      <stopPlaces>
+        <StopPlace id="ex:StopPlace:harbour" version="1">
+          <Name>Harbour</Name>
+          <Centroid><Location><Longitude>9.9786</Longitude><Latitude>53.5461</Latitude></Location></Centroid>
+          <quays>
+            <Quay id="ex:Quay:harbour:1" version="1"/>
+          </quays>
+        </StopPlace>
+        <StopPlace id="ex:StopPlace:market" version="1">
+          <Name>Market</Name>
+          <Centroid><Location><Longitude>9.9937</Longitude><Latitude>53.5511</Latitude></Location></Centroid>
+        </StopPlace>
+      </stopPlaces>
+    </SiteFrame>
+  </dataObjects>
+</PublicationDelivery>

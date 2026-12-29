@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hupe1980.github.io/netex/report.schema.json",
+  "title": "Report of netex check",
+  "description": "What `netex check --format json` writes. Fields may be added; `format` changes when one is removed or changes its meaning.",
+  "type": "object",
+  "required": ["format", "accepted", "documents", "bytes", "objects", "references", "unchecked_references", "left_out", "rules"],
+  "properties": {
+    "format": { "const": 1 },
+    "accepted": { "type": "boolean", "description": "Whether the delivery has no errors, apart from allowed ones." },
+    "documents": { "$ref": "#/$defs/count", "description": "Documents read to the end." },
+    "bytes": { "$ref": "#/$defs/count", "description": "Bytes of XML read." },
+    "objects": { "$ref": "#/$defs/count", "description": "Elements with an identifier." },
+    "references": { "$ref": "#/$defs/count", "description": "References to objects." },
+    "unchecked_references": {
+      "$ref": "#/$defs/count",
+      "description": "References to passing times, calls or notice assignments in other documents, which are not checked."
+    },
+    "left_out": { "type": "array", "items": { "type": "string" }, "description": "Files that were skipped because they are not documents." },
+    "rules": {
+      "type": "array",
+      "description": "The rules with findings, the most severe first.",
+      "items": { "$ref": "#/$defs/rule" }
+    }
+  },
+  "$defs": {
+    "count": { "type": "integer", "minimum": 0 },
+    "rule": {
+      "type": "object",
+      "required": ["rule", "severity", "allowed", "allowed_up_to", "title", "count", "occurrences", "elements", "findings"],
+      "properties": {
+        "rule": {
+          "type": "string",
+          "description": "The stable name of the rule. Later versions may add rules.",
+          "examples": [
+            "unreadable", "ref-missing", "ref-version", "ref-outside", "ref-external", "id-duplicate", "value-invalid",
+            "days-length", "days-none", "dates-reversed", "time-backwards", "time-zone", "too-fast", "location-invalid"
+          ]
+        },
+        "severity": { "enum": ["error", "warning", "note"], "description": "The severity in this check." },
+        "allowed": { "type": "boolean", "description": "Whether the check accepts it because it was told to." },
+        "allowed_up_to": { "type": ["integer", "null"], "description": "How many findings were allowed, if a number was given." },
+        "title": { "type": "string" },
+        "count": { "type": "integer", "minimum": 1, "description": "Distinct findings. All references to the same object are one finding, and all journeys between the same two stops." },
+        "occurrences": { "type": "integer", "minimum": 1, "description": "How often they occur in total." },
+        "elements": {
+          "type": "object",
+          "additionalProperties": { "type": "integer", "minimum": 1 },
+          "description": "For the rules about references: findings for each kind of reference, such as `QuayRef`."
+        },
+        "findings": {
+          "type": "array",
+          "description": "The most frequent findings, up to `--examples`.",
+          "items": { "$ref": "#/$defs/finding" }
+        }
+      }
+    },
+    "finding": {
+      "type": "object",
+      "required": ["message", "occurrences", "document", "line", "column", "tag", "object"],
+      "properties": {
+        "message": { "type": "string" },
+        "occurrences": { "type": "integer", "minimum": 1 },
+        "document": { "type": "string", "description": "The document of the first occurrence." },
+        "line": { "$ref": "#/$defs/count", "description": "From 1; 0 if the place could not be found again." },
+        "column": { "$ref": "#/$defs/count", "description": "In characters, from 1." },
+        "tag": { "type": "string", "description": "The start tag there, shortened if it is long." },
+        "object": { "type": ["string", "null"], "description": "Kind and identifier of the innermost object around the place." }
+      }
+    }
+  }
+}

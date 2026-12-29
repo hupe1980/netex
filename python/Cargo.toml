@@ -1,0 +1,23 @@
+[package]
+name = "netex-python"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Python bindings for netex"
+publish = false
+
+[lib]
+name = "netex_python"
+crate-type = ["cdylib"]
+test = false
+doctest = false
+
+[dependencies]
+# abi3: one wheel per platform for every CPython from 3.11.
+pyo3 = { version = "0.30", features = ["abi3-py311"] }
+netex = { path = "..", features = ["cli"] }
+
+[lints]
+workspace = true

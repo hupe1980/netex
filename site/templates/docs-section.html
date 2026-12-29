@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="wrap docs">
+  {% include "partials/sidebar.html" %}
+  <article class="prose wide">
+    <h1>{{ section.title }}</h1>
+    <p class="lede">{{ section.description }}</p>
+    {{ section.content | safe }}
+    {% include "partials/pages.html" %}
+  </article>
+</div>
+{% endblock %}

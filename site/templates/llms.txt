@@ -1,0 +1,22 @@
+{%- set docs = get_section(path="docs/_index.md") -%}
+# netex
+
+> {{ config.description | safe }}
+
+- Command: `uvx netex check delivery.zip`, or `pip install netex`, or `cargo install netex --features cli`. Input is an XML document, a folder or a zip archive. Exit status: 0 accepted, 1 not accepted, 2 no verdict.
+- Python: `netex.check(path)` returns a report, `netex.read(path, netex.Line)` iterates over typed objects, `netex.Calendar(path).dates(journey)` gives the days on which a journey runs.
+- Rust: `netex::check(path)`, `netex::read::<netex::Line>(path)`, `netex::Calendar::read(path)`.
+- Checks references, identifiers, values, calendars, times, speeds and positions with 14 rules, for NeTEx 1.x and 2.0 and any profile.
+- Does not validate against the XML schema or a profile, does not write or convert NeTEx, does not read GTFS.
+- Licence: MIT OR Apache-2.0. Independent of CEN.
+
+## Documentation
+{% for p in docs.pages %}
+- [{{ p.title | safe }}]({{ p.permalink | safe }}): {{ p.description | safe }}
+{%- endfor %}
+
+## Reference
+
+- [All documentation in one file]({{ get_url(path="llms-full.txt") | safe }})
+- [Rust API]({{ config.extra.docs_rs | safe }})
+- [Source]({{ config.extra.repository | safe }})

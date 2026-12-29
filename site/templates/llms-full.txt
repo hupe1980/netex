@@ -1,0 +1,19 @@
+{%- set docs = get_section(path="docs/_index.md") -%}
+# netex
+
+> {{ config.description | safe }}
+{% for p in docs.pages %}
+{%- set raw = load_data(path="content/" ~ p.relative_path, format="plain") %}
+{%- set_global text = raw | split(pat="\n+++\n") | last | trim %}
+{%- for q in docs.pages %}
+{%- set_global text = text | replace(from="@/" ~ q.relative_path ~ "#", to=q.permalink ~ "#") | replace(from="@/" ~ q.relative_path, to=q.permalink) %}
+{%- endfor %}
+
+# {{ p.title | safe }}
+
+Source: {{ p.permalink | safe }}
+
+{{ p.description | safe }}
+
+{{ text | safe }}
+{% endfor %}

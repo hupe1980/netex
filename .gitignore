@@ -1,17 +1,13 @@
 /target/
 
-# Internal design notes and feature specifications: local only, like every sibling.
+# Local only.
 /concepts/
 /specs/
 /.specify/
 /.claude/
-
-# Spec Kit skills generated for Codex: local, like .specify/ and .claude/.
 /.agents/skills/speckit-*/
 
 .DS_Store
-
-# Bug reports and feature requests for upstream tools, collected while working: local only.
 /FEEDBACK_*.md
 
 # The built documentation site.
@@ -26,3 +22,5 @@ __pycache__/
 .venv/
 /python/dist/
 /python/target/
+*.so
+*.pyd
