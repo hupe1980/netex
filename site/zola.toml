@@ -1,0 +1,30 @@
+# The deploy job overrides this with the address that GitHub Pages reports.
+base_url = "https://hupe1980.github.io/netex"
+title = "netex"
+description = "Fast, open-source NeTEx validator and parser for the command line, Python and Rust. Finds errors in public transport timetables, down to the line."
+default_language = "en"
+author = "hupe1980"
+compile_sass = true
+
+# Search engines read robots.txt only at the root of a host, which a project site does not own.
+generate_robots_txt = false
+
+# Not news feeds: Zola writes generated files that are not pages only this way.
+generate_feeds = true
+feed_filenames = ["search.json", "llms.txt", "llms-full.txt"]
+
+[markdown]
+insert_anchor_links = "right"
+bottom_footnotes = true
+
+[markdown.highlighting]
+style = "inline"
+light_theme = "github-light"
+dark_theme = "github-dark"
+add_color_scheme = true
+
+[extra]
+repository = "https://github.com/hupe1980/netex"
+crates_io = "https://crates.io/crates/netex"
+docs_rs = "https://docs.rs/netex"
+pypi = "https://pypi.org/project/netex/"

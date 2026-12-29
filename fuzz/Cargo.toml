@@ -1,0 +1,38 @@
+[package]
+name = "netex-fuzz"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+libfuzzer-sys = "0.4"
+netex = { path = ".." }
+
+[profile.release]
+debug = 1
+
+[[bin]]
+name = "check_xml"
+path = "fuzz_targets/check_xml.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "check_zip"
+path = "fuzz_targets/check_zip.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "read_xml"
+path = "fuzz_targets/read_xml.rs"
+test = false
+doc = false
+bench = false
+
+[workspace]

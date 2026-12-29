@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PublicationDelivery xmlns="http://www.netex.org.uk/netex" version="1.15">
+  <PublicationTimestamp>2026-12-01T12:00:00Z</PublicationTimestamp>
+  <ParticipantRef>EXAMPLE</ParticipantRef>
+  <dataObjects>
+    <ServiceFrame id="ex:ServiceFrame:1" version="1">
+      <lines>
+        <Line id="ex:Line:1" version="1">
+          <Name>Harbour to Market</Name>
+          <OperatorRef ref="ex:Operator:1" version="1"/>
+        </Line>
+      </lines>
+      <scheduledStopPoints>
+        <ScheduledStopPoint id="ex:ScheduledStopPoint:harbour" version="1"/>
+        <ScheduledStopPoint id="ex:ScheduledStopPoint:market" version="1"/>
+      </scheduledStopPoints>
+      <stopAssignments>
+        <PassengerStopAssignment id="ex:PassengerStopAssignment:1" version="1" order="1">
+          <ScheduledStopPointRef ref="ex:ScheduledStopPoint:harbour" version="1"/>
+          <StopPlaceRef ref="ex:StopPlace:harbour" versionRef="1"/>
+          <QuayRef ref="ex:Quay:harbour:1" versionRef="1"/>
+        </PassengerStopAssignment>
+      </stopAssignments>
+      <journeyPatterns>
+        <ServiceJourneyPattern id="ex:ServiceJourneyPattern:1" version="1">
+          <pointsInSequence>
+            <StopPointInJourneyPattern id="ex:StopPointInJourneyPattern:1:1" version="1" order="1">
+              <ScheduledStopPointRef ref="ex:ScheduledStopPoint:harbour" version="1"/>
+            </StopPointInJourneyPattern>
+            <StopPointInJourneyPattern id="ex:StopPointInJourneyPattern:1:2" version="1" order="2">
+              <ScheduledStopPointRef ref="ex:ScheduledStopPoint:market" version="1"/>
+            </StopPointInJourneyPattern>
+          </pointsInSequence>
+        </ServiceJourneyPattern>
+      </journeyPatterns>
+    </ServiceFrame>
+    <ResourceFrame id="ex:ResourceFrame:1" version="1">
+      <organisations>
+        <Operator id="ex:Operator:1" version="1"/>
+      </organisations>
+    </ResourceFrame>
+    <ServiceCalendarFrame id="ex:ServiceCalendarFrame:1" version="1">
+      <operatingPeriods>
+        <UicOperatingPeriod id="ex:UicOperatingPeriod:1" version="1">
+          <FromDate>2026-12-14T00:00:00</FromDate>
+          <ToDate>2026-12-20T00:00:00</ToDate>
+          <ValidDayBits>1111100</ValidDayBits>
+        </UicOperatingPeriod>
+      </operatingPeriods>
+    </ServiceCalendarFrame>
+    <TimetableFrame id="ex:TimetableFrame:1" version="1">
+      <vehicleJourneys>
+        <ServiceJourney id="ex:ServiceJourney:1" version="1">
+          <LineRef ref="ex:Line:1" version="1"/>
+          <passingTimes>
+            <TimetabledPassingTime id="ex:TimetabledPassingTime:1:1" version="1">
+              <StopPointInJourneyPatternRef ref="ex:StopPointInJourneyPattern:1:1" version="1"/>
+              <DepartureTime>23:55:00</DepartureTime>
+            </TimetabledPassingTime>
+            <TimetabledPassingTime id="ex:TimetabledPassingTime:1:2" version="1">
+              <StopPointInJourneyPatternRef ref="ex:StopPointInJourneyPattern:1:2" version="1"/>
+              <ArrivalTime>00:05:00</ArrivalTime>
+              <ArrivalDayOffset>1</ArrivalDayOffset>
+            </TimetabledPassingTime>
+          </passingTimes>
+        </ServiceJourney>
+      </vehicleJourneys>
+    </TimetableFrame>
+  </dataObjects>
+</PublicationDelivery>

@@ -1,19 +1,69 @@
-[package]
-name = "netex"
-version = "0.0.1"
+[workspace]
+members = ["python"]
+exclude = ["fuzz"]
+resolver = "3"
+
+[workspace.package]
+version = "0.1.0"
 edition = "2024"
-rust-version = "1.85"
-description = "NeTEx (CEN/TS 16614) for Rust: public transport timetables, stops and lines, read, written and checked"
-documentation = "https://docs.rs/netex"
-repository = "https://github.com/hupe1980/netex"
-readme = "README.md"
+rust-version = "1.89"
 license = "MIT OR Apache-2.0"
-keywords = ["netex", "public-transport", "timetable", "transit", "xml"]
-categories = ["encoding", "parser-implementations"]
-include = ["/src", "/README.md", "/CHANGELOG.md", "/LICENSE-MIT", "/LICENSE-APACHE"]
+repository = "https://github.com/hupe1980/netex"
 
-[dependencies]
-
-[lints.rust]
+[workspace.lints.rust]
 unsafe_code = "forbid"
 missing_docs = "warn"
+
+[workspace.lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+indexing_slicing = "deny"
+
+[package]
+name = "netex"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Fast NeTEx (CEN/TS 16614) validator and parser: finds errors in public transport timetables, down to the line, and reads them object by object."
+homepage = "https://hupe1980.github.io/netex/"
+documentation = "https://docs.rs/netex"
+readme = "README.md"
+keywords = ["netex", "public-transport", "timetable", "validation", "transit"]
+categories = ["parser-implementations", "command-line-utilities"]
+include = ["/src", "/examples", "/schema", "/README.md", "/CHANGELOG.md", "/LICENSE-MIT", "/LICENSE-APACHE"]
+
+[features]
+# The command `netex`.
+cli = ["dep:clap"]
+
+[[bin]]
+name = "netex"
+path = "src/main.rs"
+required-features = ["cli"]
+
+[dependencies]
+quick-xml = "0.43"
+zip = { version = "9", default-features = false, features = ["deflate-flate2-zlib-rs"] }
+clap = { version = "4.5", features = ["derive"], optional = true }
+
+[dev-dependencies]
+serde_json = "1"
+
+[lints]
+workspace = true
+
+[package.metadata.docs.rs]
+all-features = true
+
+# The limits of a check are its speed: one unit, optimised as a whole.
+[profile.release]
+lto = "fat"
+codegen-units = 1
+strip = "symbols"
+
+# Some tests read many megabytes.
+[profile.test]
+opt-level = 1

@@ -1,0 +1,15 @@
+{#- One entry for each page and each of its sections, so that a hit leads to the right place. The browser removes the tags. -#}
+{%- set docs = get_section(path="docs/_index.md") -%}
+[
+{%- for p in docs.pages %}
+{%- set last_page = loop.last %}
+{%- for part in p.content | split(pat='<h2 id="') %}
+{%- if loop.first %}
+{"page": {{ p.title | json_encode | safe }}, "title": "", "url": {{ p.permalink | json_encode | safe }}, "text": {{ p.description | json_encode | safe }}}
+{%- else %}
+{"page": {{ p.title | json_encode | safe }}, "title": {{ part | split(pat="</h2>") | first | split(pat=">") | nth(n=1) | split(pat="<") | first | json_encode | safe }}, "url": {{ (p.permalink ~ "#" ~ (part | split(pat='"') | first)) | json_encode | safe }}, "text": {{ part | split(pat="</h2>") | last | replace(from="</td>", to=" ") | striptags | json_encode | safe }}}
+{%- endif %}
+{%- if not loop.last or not last_page %},{% endif %}
+{%- endfor %}
+{%- endfor %}
+]
