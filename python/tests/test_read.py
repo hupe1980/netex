@@ -17,7 +17,7 @@ HEAD = '<PublicationDelivery xmlns="http://www.netex.org.uk/netex">'
 
 
 def write(path: Path, content: str) -> Path:
-    path.write_text(f"{HEAD}{content}</PublicationDelivery>")
+    path.write_text(f"{HEAD}{content}</PublicationDelivery>", encoding="utf-8")
     return path
 
 
